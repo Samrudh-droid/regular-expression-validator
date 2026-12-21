@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RegexLab - learn regular expressions, validate inputs, match patterns, and explore finite automata.">
+  <title>RegexLab – Regular Expressions and Their Applications</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="topbar">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="brand" href="#home" aria-label="RegexLab home">
+        <span class="brand-mark" aria-hidden="true">.*</span>
+        <span>RegexLab</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#tools">Tools</a>
+        <a href="#learn">Learn</a>
+        <a href="#automata">Automata</a>
+        <a href="#applications">Applications</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Automata Theory Lab</span>
+          <h1>Understand Regular Expressions. <span>Validate. Match. Explore Automata.</span></h1>
+          <p>Explore how patterns describe text, validate real-world inputs, and connect to finite automata through a practical interactive laboratory.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#tools">Explore Tools <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="#automata">Learn Automata <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="hero-console" aria-label="Regular expression example">
+          <div class="console-bar"><span></span><span></span><span></span><strong>regexlab.js</strong></div>
+          <div class="console-code">
+            <div><b class="code-purple">const</b> pattern = <b class="code-green">/\d{4}-\d{2}-\d{2}/</b>;</div>
+            <div><b class="code-purple">const</b> text = <b class="code-yellow">"2026-12-21"</b>;</div>
+            <div><b class="code-cyan">pattern</b>.test(text); <span class="code-muted">// true</span></div>
+            <div class="console-output"><span>Match</span> <strong>2026-12-21</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="container feature-grid">
+        <article class="feature-card"><span class="feature-icon">@</span><div><h3>Email Validation</h3><p>Check practical email structure</p></div></article>
+        <article class="feature-card"><span class="feature-icon">•••</span><div><h3>Password Validation</h3><p>Measure password requirements</p></div></article>
+        <article class="feature-card"><span class="feature-icon">.*</span><div><h3>Text Pattern Matching</h3><p>Find and highlight matches</p></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="tools">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Interactive laboratory</span>
+          <h2>Practical Regex Tools</h2>
+          <p>Test patterns locally in your browser. No input is transmitted or stored.</p>
+        </div>
+
+        <div class="tools-grid">
+          <article class="tool-card" aria-labelledby="email-title">
+            <div class="card-header"><div><span class="tool-number">01</span><h3 id="email-title">Email Validation</h3></div><span class="status-dot"></span></div>
+            <label for="email-input">Email address</label>
+            <div class="input-row">
+              <input id="email-input" type="text" placeholder="student@example.com" autocomplete="email">
+              <button class="icon-button" id="email-clear" type="button" aria-label="Clear email">×</button>
+            </div>
+            <button class="button button-primary full-width" id="email-validate" type="button">Validate Email</button>
+            <div class="result-box" id="email-result" role="status" aria-live="polite">Enter an email address to begin.</div>
+
+            <div class="code-panel">
+              <div class="code-panel-title">Regular expression</div>
+              <code id="email-regex">^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$</code>
+            </div>
+            <div class="regex-explanation">
+              <p><strong>^[A-Za-z0-9._%+-]+</strong> — local part before @</p>
+              <p><strong>@</strong> — required separator</p>
+              <p><strong>[A-Za-z0-9.-]+</strong> — domain name</p>
+              <p><strong>\.[A-Za-z]{2,}$</strong> — dot and valid-looking suffix</p>
+            </div>
+            <p class="note">This is a practical validation pattern, not a complete implementation of every email standard.</p>
+            <details class="examples">
+              <summary>Example test cases</summary>
+              <div class="example-row"><code>sam@gmail.com</code><span class="valid">Valid</span></div>
+              <div class="example-row"><code>student@vvce.ac.in</code><span class="valid">Valid</span></div>
+              <div class="example-row"><code>sam@gmail</code><span class="invalid">Invalid</span></div>
+              <div class="example-row"><code>@gmail.com</code><span class="invalid">Invalid</span></div>
+              <div class="example-row"><code>samgmail.com</code><span class="invalid">Invalid</span></div>
+            </details>
+          </article>
+
+          <article class="tool-card" aria-labelledby="password-title">
+            <div class="card-header"><div><span class="tool-number">02</span><h3 id="password-title">Password Strength</h3></div><span class="status-dot"></span></div>
+            <label for="password-input">Password</label>
+            <div class="input-row">
+              <input id="password-input" type="password" placeholder="Enter a password" autocomplete="new-password">
+              <button class="icon-button eye-button" id="password-toggle" type="button" aria-label="Show password" aria-pressed="false">◉</button>
+            </div>
+
+            <div class="strength-header"><span>Password strength</span><strong id="strength-label">Weak</strong></div>
+            <div class="strength-meter" aria-hidden="true"><div id="strength-bar"></div></div>
+
+            <ul class="requirements" id="password-requirements">
+              <li data-rule="length"><span>○</span> At least 8 characters</li>
+              <li data-rule="uppercase"><span>○</span> One uppercase letter</li>
+              <li data-rule="lowercase"><span>○</span> One lowercase letter</li>
+              <li data-rule="digit"><span>○</span> One digit</li>
+              <li data-rule="special"><span>○</span> One special character</li>
+            </ul>
+            <div class="result-box" id="password-result" role="status" aria-live="polite">Start typing to check your password.</div>
+            <p class="note">Validation happens only in this browser. The password is never stored or transmitted.</p>
+          </article>
+
+          <article class="tool-card tool-card-wide" aria-labelledby="pattern-title">
+            <div class="card-header"><div><span class="tool-number">03</span><h3 id="pattern-title">Text Pattern Matcher</h3></div><span class="status-dot"></span></div>
+            <div class="matcher-grid">
+              <div>
+                <label for="pattern-text">Text to search</label>
+                <textarea id="pattern-text" rows="8" placeholder="Enter or paste text here...">The project team met on 2026-12-21. Contact sam@gmail.com or reach Anna at anna@vvce.ac.in. Sample IDs: 101, 205, and 318.</textarea>
+              </div>
+              <div class="pattern-controls">
+                <label for="regex-input">Custom regular expression</label>
+                <input id="regex-input" type="text" value="\d+" placeholder="Enter regex, for example \d+">
+                <label for="regex-flags">Flags</label>
+                <input id="regex-flags" type="text" value="g" maxlength="8" placeholder="g">
+                <div class="button-row">
+                  <button class="button button-primary" id="pattern-match" type="button">Match</button>
+                  <button class="button button-secondary" id="pattern-clear" type="button">Clear</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="preset-list" aria-label="Pattern presets">
+              <button type="button" class="preset" data-pattern="\d+" data-flags="g" data-description="Matches one or more consecutive digits."><strong>Numbers</strong><code>\d+</code></button>
+              <button type="button" class="preset" data-pattern="\bA\w*" data-flags="gi" data-description="Matches words beginning with A, using a case-insensitive flag."><strong>Words beginning with A</strong><code>\bA\w*</code></button>
+              <button type="button" class="preset" data-pattern="[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}" data-flags="g" data-description="Matches email-like strings in the text."><strong>Email-like strings</strong><code>email pattern</code></button>
+              <button type="button" class="preset" data-pattern="project" data-flags="gi" data-description="Finds a particular word regardless of letter case."><strong>Word: project</strong><code>case-insensitive</code></button>
+            </div>
+            <p class="preset-description" id="preset-description">Preset meaning: Matches one or more consecutive digits.</p>
+            <div class="match-summary"><strong id="match-count">0 matches</strong><span id="match-status">Ready to search</span></div>
+            <div class="highlight-output" id="highlight-output" aria-label="Text with highlighted matches"></div>
+            <div class="match-list" id="match-list" aria-live="polite"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="learn">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Theory</span>
+          <h2>Learn Regular Expressions</h2>
+          <p>A regular expression is a compact pattern for describing sets of strings.</p>
+        </div>
+        <div class="learn-grid">
+          <article class="info-card"><h3>What is a regular expression?</h3><p>A regular expression (regex) is a sequence of characters that defines a search pattern. It can describe simple text or a formal regular language.</p></article>
+          <article class="info-card"><h3>What is a regular language?</h3><p>A regular language is a set of strings that can be described by a regular expression and recognized by a finite automaton.</p></article>
+          <article class="info-card"><h3>Why are regex useful?</h3><p>They provide concise patterns for validation, searching, replacement, extraction, filtering, and log analysis.</p></article>
+        </div>
+
+        <div class="table-card">
+          <h3>Common Regex Symbols</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Symbol</th><th>Meaning</th><th>Example</th></tr></thead>
+              <tbody>
+                <tr><td><code>.</code></td><td>Any character except line terminators by default</td><td><code>a.c</code></td></tr>
+                <tr><td><code>*</code></td><td>Zero or more repetitions</td><td><code>a*</code></td></tr>
+                <tr><td><code>+</code></td><td>One or more repetitions</td><td><code>a+</code></td></tr>
+                <tr><td><code>?</code></td><td>Zero or one occurrence</td><td><code>colou?r</code></td></tr>
+                <tr><td><code>^</code></td><td>Start of string or line</td><td><code>^Hello</code></td></tr>
+                <tr><td><code>$</code></td><td>End of string or line</td><td><code>end$</code></td></tr>
+                <tr><td><code>\d</code></td><td>Digit</td><td><code>\d+</code></td></tr>
+                <tr><td><code>\w</code></td><td>Word character</td><td><code>\w+</code></td></tr>
+                <tr><td><code>\s</code></td><td>Whitespace</td><td><code>\s+</code></td></tr>
+                <tr><td><code>[abc]</code></td><td>One character in the set</td><td><code>[abc]</code></td></tr>
+                <tr><td><code>[^abc]</code></td><td>One character not in the set</td><td><code>[^abc]</code></td></tr>
+                <tr><td><code>{n}</code></td><td>Exactly n repetitions</td><td><code>\d{4}</code></td></tr>
+                <tr><td><code>{n,m}</code></td><td>Between n and m repetitions</td><td><code>\d{2,4}</code></td></tr>
+                <tr><td><code>()</code></td><td>Grouping</td><td><code>(ab)+</code></td></tr>
+                <tr><td><code>|</code></td><td>Alternation (OR)</td><td><code>cat|dog</code></td></tr>
+                <tr><td><code>\b</code></td><td>Word boundary</td><td><code>\bcat\b</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Exact behavior can depend on regex syntax and flags.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="automata">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">From patterns to machines</span>
+          <h2>Regular Expressions &amp; Finite Automata</h2>
+          <p>Every regular expression describes a regular language, and every regular language can be recognized by a finite automaton.</p>
+        </div>
+
+        <div class="concept-grid">
+          <article><h3>Finite automaton</h3><p>A mathematical model that reads symbols and changes state.</p></article>
+          <article><h3>States</h3><p>Specific conditions or configurations of the machine.</p></article>
+          <article><h3>Alphabet</h3><p>The finite set of input symbols, such as <code>{a, b}</code>.</p></article>
+          <article><h3>Transitions</h3><p>Rules that move the automaton from one state to another.</p></article>
+          <article><h3>Start state</h3><p>The state where processing begins.</p></article>
+          <article><h3>Final state</h3><p>An accepting state reached after reading a valid string.</p></article>
+          <article><h3>NFA</h3><p>A nondeterministic finite automaton may have multiple or ε transitions.</p></article>
+          <article><h3>DFA</h3><p>A deterministic finite automaton has exactly one transition for each state and symbol.</p></article>
+        </div>
+
+        <div class="automata-card">
+          <div class="automata-copy">
+            <span class="eyebrow">Easy example</span>
+            <h3>Language: <code>(a|b)*abb</code></h3>
+            <p><code>(a|b)*</code> represents any combination of <code>a</code> and <code>b</code>, including the empty string. <code>abb</code> requires the string to end with <code>abb</code>.</p>
+            <p>Therefore, the accepted language contains strings over <code>{a,b}</code> that end in <code>abb</code>.</p>
+            <div class="accepted-list">
+              <div><span class="valid">Accepted</span><code>abb</code></div>
+              <div><span class="valid">Accepted</span><code>aabb</code></div>
+              <div><span class="valid">Accepted</span><code>babb</code></div>
+              <div><span class="valid">Accepted</span><code>ababb</code></div>
+              <div><span class="invalid">Rejected</span><code>aba</code></div>
+              <div><span class="invalid">Rejected</span><code>aab</code></div>
+            </div>
+          </div>
+
+          <div class="dfa-diagram" aria-label="DFA state diagram">
+            <svg viewBox="0 0 620 340" role="img" aria-labelledby="dfa-title dfa-desc">
+              <title id="dfa-title">DFA for strings ending in abb</title>
+              <desc id="dfa-desc">States q0 through q3 with transitions for symbols a and b</desc>
+              <defs>
+                <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#6ee7f9"/></marker>
+              </defs>
+              <path d="M35 170 L82 170" fill="none" stroke="#6ee7f9" stroke-width="3" marker-end="url(#arrow)"/>
+              <text x="18" y="150" fill="#98a4bd" font-size="16">start</text>
+
+              <g class="dfa-state" data-state="q0"><circle cx="130" cy="170" r="43" fill="#111827" stroke="#6ee7f9" stroke-width="3"/><text x="130" y="177" text-anchor="middle">q0</text></g>
+              <g class="dfa-state" data-state="q1"><circle cx="285" cy="170" r="43" fill="#111827" stroke="#6ee7f9" stroke-width="3"/><text x="285" y="177" text-anchor="middle">q1</text></g>
+              <g class="dfa-state" data-state="q2"><circle cx="440" cy="170" r="43" fill="#111827" stroke="#6ee7f9" stroke-width="3"/><text x="440" y="177" text-anchor="middle">q2</text></g>
+              <g class="dfa-state" data-state="q3"><circle cx="565" cy="170" r="43" fill="#111827" stroke="#8b5cf6" stroke-width="3"/><circle cx="565" cy="170" r="35" fill="none" stroke="#8b5cf6" stroke-width="2"/><text x="565" y="177" text-anchor="middle">q3</text></g>
+
+              <path d="M173 170 L242 170" fill="none" stroke="#6ee7f9" stroke-width="2.5" marker-end="url(#arrow)"/><text x="207" y="158" fill="#eef2ff" text-anchor="middle">a</text>
+              <path d="M328 170 L397 170" fill="none" stroke="#6ee7f9" stroke-width="2.5" marker-end="url(#arrow)"/><text x="362" y="158" fill="#eef2ff" text-anchor="middle">b</text>
+              <path d="M483 170 L522 170" fill="none" stroke="#8b5cf6" stroke-width="2.5" marker-end="url(#arrow)"/><text x="502" y="158" fill="#eef2ff" text-anchor="middle">b</text>
+
+              <path d="M130 127 C130 55 285 55 285 127" fill="none" stroke="#9aa7bf" stroke-width="2" marker-end="url(#arrow)"/><text x="208" y="47" fill="#eef2ff" text-anchor="middle">b? on q0 / a on q1</text>
+              <path d="M440 213 C440 300 285 300 285 213" fill="none" stroke="#9aa7bf" stroke-width="2" marker-end="url(#arrow)"/><text x="362" y="312" fill="#eef2ff" text-anchor="middle">a: q2 → q1</text>
+              <path d="M565 213 C565 300 130 300 130 213" fill="none" stroke="#9aa7bf" stroke-width="2" marker-end="url(#arrow)"/><text x="348" y="328" fill="#eef2ff" text-anchor="middle">a: q3 → q1 · b: q3 → q0</text>
+            </svg>
+          </div>
+
+          <div class="table-card transition-card">
+            <h3>Transition Table</h3>
+            <div class="table-wrap"><table><thead><tr><th>State</th><th>Input a</th><th>Input b</th></tr></thead><tbody>
+              <tr><td><code>q0</code></td><td><code>q1</code></td><td><code>q0</code></td></tr>
+              <tr><td><code>q1</code></td><td><code>q1</code></td><td><code>q2</code></td></tr>
+              <tr><td><code>q2</code></td><td><code>q1</code></td><td><code>q3</code></td></tr>
+              <tr><td><code>q3</code></td><td><code>q1</code></td><td><code>q0</code></td></tr>
+            </tbody></table></div>
+          </div>
+
+          <div class="dfa-tester">
+            <h3>Interactive DFA Tester</h3>
+            <p>The DFA tracks the longest suffix of the input that is also a prefix of <code>abb</code>.</p>
+            <label for="dfa-input">Enter a string using only a and b</label>
+            <div class="input-row"><input id="dfa-input" type="text" placeholder="Example: ababb" autocomplete="off"><button class="button button-primary" id="dfa-test" type="button">Test String</button></div>
+            <div class="dfa-sequence" id="dfa-sequence" aria-live="polite">q0</div>
+            <div class="result-box" id="dfa-result" role="status" aria-live="polite">Enter a string to test the DFA.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="applications">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Beyond the classroom</span><h2>Real-world Applications</h2></div>
+        <div class="application-grid">
+          <article><span>✓</span><h3>Email &amp; form validation</h3><p>Verify structured user input before processing.</p></article>
+          <article><span>★</span><h3>Password rules</h3><p>Check character classes and password length.</p></article>
+          <article><span>⌕</span><h3>Search &amp; replace</h3><p>Find and change text with precise patterns.</p></article>
+          <article><span>{ }</span><h3>Data extraction</h3><p>Extract identifiers, dates, URLs, and fields.</p></article>
+          <article><span>▤</span><h3>Log analysis</h3><p>Filter timestamps, errors, and repeated events.</p></article>
+          <article><span>⌁</span><h3>Large text files</h3><p>Discover patterns quickly across large datasets.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="workflow">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Under the hood</span><h2>How RegexLab Works</h2></div>
+        <div class="workflow-flow" aria-label="Website workflow">
+          <div class="workflow-step"><span>1</span><strong>User enters input</strong></div><i>→</i>
+          <div class="workflow-step"><span>2</span><strong>JavaScript receives it</strong></div><i>→</i>
+          <div class="workflow-step"><span>3</span><strong>RegExp checks it</strong></div><i>→</i>
+          <div class="workflow-step"><span>4</span><strong>Result is generated</strong></div><i>→</i>
+          <div class="workflow-step"><span>5</span><strong>Website displays it</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section conclusion">
+      <div class="container conclusion-card">
+        <div><span class="eyebrow">Conclusion</span><h2>Patterns made practical</h2><p>Regular expressions provide a concise way to describe and identify text patterns. They support validation, searching, replacement, and data extraction, and are closely connected to finite automata through regular languages. RegexLab demonstrates these theoretical Automata Theory concepts through an accessible web application.</p></div>
+        <div class="future-list"><h3>Future enhancements</h3><ul><li>More advanced regex patterns</li><li>Additional validation tools</li><li>Visual NFA construction</li><li>Step-by-step regex-to-automata conversion</li></ul></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <a class="brand" href="#home"><span class="brand-mark">.*</span><span>RegexLab</span></a>
+      <p>Automata Theory Project · Samrudh B N</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
